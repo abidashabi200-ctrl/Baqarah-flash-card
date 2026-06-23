@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فہم قرآن — سورۃ البقرہ آیات ۱ تا ۲۰</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:      #0f0c29;
+  --bg2:     #1a1545;
+  --purple:  #6c3fc5;
+  --purple2: #9b6dff;
+  --gold:    #ffd700;
+  --gold2:   #ffec6e;
+  --teal:    #00d4aa;
+  --white:   #ffffff;
+  --soft:    #c8c0f0;
+  --muted:   #7a6fa0;
+  --card:    rgba(255,255,255,0.05);
+  --border:  rgba(255,255,255,0.1);
+}
+body {
+  background: var(--bg);
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(160deg, #1a0533 0%, #0f0c29 40%, #0a2040 100%);
+  padding: 28px 20px 22px;
+  text-align: center;
+  border-bottom: 1px solid rgba(108,63,197,0.4);
+  position: relative; overflow: hidden;
+}
+.stars-bg {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 70%, rgba(255,215,0,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,0.3) 0%, transparent 100%);
+}
+.header-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--purple), var(--purple2));
+  color: white; font-family: sans-serif; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 16px; border-radius: 20px; margin-bottom: 12px;
+  position: relative;
+}
+.header-title {
+  font-family: 'Amiri Quran', serif;
+  font-size: 30px; color: var(--white);
+  line-height: 1.5; margin-bottom: 6px; position: relative;
+}
+.header-title span { color: var(--gold); }
+.header-sub { font-size: 13px; color: var(--soft); line-height: 2; position: relative; }
+.bismillah {
+  font-family: 'Amiri Quran', serif;
+  font-size: 22px; color: var(--gold);
+  text-align: center; padding: 14px 20px 8px;
+}
+
+/* SCORE */
+.score-row {
+  display: flex; gap: 10px; justify-content: center;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid var(--border);
+}
+.score-chip {
+  font-family: sans-serif; font-size: 13px;
+  padding: 5px 18px; border-radius: 20px;
+  display: flex; align-items: center; gap: 6px; font-weight: 700;
+}
+.chip-yes { background: rgba(61,191,100,0.15); color: #3dbf64; border: 1px solid #3dbf64; }
+.chip-no  { background: rgba(224,85,85,0.15);  color: #e05555; border: 1px solid #e05555; }
+.chip-num { font-size: 20px; }
+
+/* PROGRESS */
+.prog-wrap { padding: 10px 20px 6px; }
+.prog-track { background: rgba(255,255,255,0.08); border-radius: 6px; height: 6px; overflow: hidden; }
+.prog-fill  { height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple2), var(--gold)); border-radius: 6px; transition: width .5s ease; width: 0%; }
+.prog-text  { font-family: sans-serif; font-size: 12px; color: var(--muted); text-align: center; margin-top: 5px; }
+
+/* STEP */
+.step-dots { display: flex; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #243b55; border: 1px solid #243b55; transition: all .3s; }
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot.done   { background: #3dbf7a; border-color: #3dbf7a; }
+.step-label {
+  font-family: sans-serif; font-size: 11px; letter-spacing: 2px;
+  color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 14px;
+}
+.step-label span { color: var(--gold); }
+
+/* CARD */
+.card-wrap { width: calc(100% - 32px); max-width: 520px; margin: 0 auto; }
+.card {
+  background: #1b2d42;
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(232,160,32,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+.card-top {
+  background: linear-gradient(135deg, rgba(232,160,32,0.15), rgba(232,160,32,0.05));
+  border-bottom: 1px solid rgba(232,160,32,0.2);
+  padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ayat-badge { font-family: 'Amiri Quran', serif; font-size: 15px; color: var(--gold); }
+.theme-tag  { font-family: sans-serif; font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 3px 10px; border-radius: 10px; letter-spacing: 1px; }
+
+/* STEP 1 */
+.step1-body { padding: 18px 16px 22px; }
+.tap-hint { font-family: sans-serif; font-size: 10px; color: var(--muted); text-align: center; margin-bottom: 14px; letter-spacing: 1px; }
+.words-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; direction: rtl; margin-bottom: 18px; }
+.word-chip {
+  background: #243b55;
+  border: 1px solid rgba(232,160,32,0.25);
+  border-radius: 12px; padding: 10px 14px;
+  text-align: center; cursor: pointer;
+  transition: all .25s; min-width: 80px;
+}
+.word-chip:hover { border-color: rgba(232,160,32,0.5); }
+.word-chip.revealed { border-color: var(--gold); background: rgba(255,215,0,0.08); }
+.word-arabic { font-family: 'Amiri Quran', serif; font-size: 22px; color: #fff; display: block; line-height: 1.8; }
+.word-urdu   { font-size: 12px; color: var(--muted); display: block; margin-top: 4px; opacity: 0; transition: opacity .3s; line-height: 1.8; }
+.word-chip.revealed .word-urdu { opacity: 1; color: var(--gold2); }
+
+.see-full-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--purple2));
+  color: #fff; border: none; border-radius: 12px;
+  font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px;
+  cursor: pointer; transition: all .2s;
+}
+.see-full-btn:hover { opacity: 0.9; }
+
+/* STEP 2 */
+.step2-body { padding: 20px 18px 22px; display: none; }
+.full-arabic {
+  font-family: 'Amiri Quran', serif;
+  font-size: 24px; color: #fff;
+  line-height: 2.2; text-align: center;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(232,160,32,0.15);
+  border-radius: 14px; padding: 16px;
+  margin-bottom: 14px; direction: rtl;
+}
+.tarjuma-label { font-family: sans-serif; font-size: 10px; color: var(--gold); letter-spacing: 2px; margin-bottom: 8px; text-align: center; text-transform: uppercase; }
+.full-urdu {
+  font-size: 15px; color: var(--soft);
+  line-height: 2.2; text-align: right;
+  background: rgba(108,63,197,0.08);
+  border: 1px solid rgba(108,63,197,0.2);
+  border-radius: 12px; padding: 14px;
+  margin-bottom: 18px; direction: rtl;
+}
+.mark-btns { display: flex; gap: 10px; }
+.btn-no  { flex: 1; padding: 13px; background: rgba(224,85,85,0.12); border: 1px solid #e05555; color: #e05555; border-radius: 12px; font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; cursor: pointer; transition: all .2s; }
+.btn-yes { flex: 1; padding: 13px; background: rgba(61,191,122,0.12); border: 1px solid #3dbf7a; color: #3dbf7a; border-radius: 12px; font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; cursor: pointer; transition: all .2s; }
+.btn-no:hover  { background: rgba(224,85,85,0.25); }
+.btn-yes:hover { background: rgba(61,191,122,0.25); }
+
+/* NAV */
+.nav-row { display: flex; gap: 10px; width: calc(100% - 32px); max-width: 520px; margin: 14px auto 30px; }
+.nav-btn { flex: 1; padding: 11px; background: transparent; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: var(--soft); font-family: sans-serif; font-size: 13px; cursor: pointer; transition: all .2s; }
+.nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.25); }
+.nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* COMPLETE */
+.complete { display: none; width: calc(100% - 32px); max-width: 520px; margin: 30px auto; background: #1b2d42; border-radius: 24px; padding: 36px 24px; text-align: center; border: 1px solid rgba(232,160,32,0.2); }
+.complete.show { display: block; }
+.trophy { width: 80px; height: 80px; border-radius: 50%; background: rgba(232,160,32,0.1); border: 2px solid var(--gold); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.complete h2 { font-family: 'Amiri Quran', serif; font-size: 26px; color: var(--gold2); margin-bottom: 10px; }
+.complete p  { color: var(--soft); font-size: 14px; line-height: 2; margin-bottom: 22px; }
+.final-stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; }
+.fstat { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 14px 22px; min-width: 90px; }
+.fstat .fn { font-size: 30px; font-weight: bold; font-family: sans-serif; }
+.fstat .fl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.fn-g { color: #3dbf7a; }
+.fn-r { color: #e05555; }
+.btn-restart { background: var(--gold); color: #0d1b2a; border: none; border-radius: 14px; padding: 14px 32px; font-family: 'Noto Nastaliq Urdu', serif; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
+.btn-restart:hover { background: var(--gold2); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="stars-bg"></div>
+  <div class="header-badge">🌙 فہم قرآن</div>
+  <div class="header-title">سورۃ البقرہ<br><span>آیات ۱ تا ۲۰</span></div>
+  <div class="header-sub">لفظ بہ لفظ مطلب سیکھیں — ہر لفظ پر ٹیپ کریں</div>
+</div>
+
+<div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+<div class="score-row">
+  <div class="score-chip chip-yes"><span class="chip-num" id="yes-count">0</span> یاد ہے ✅</div>
+  <div class="score-chip chip-no"><span class="chip-num" id="no-count">0</span> یاد نہیں ❌</div>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="prog-text" id="prog-text">۱ / ۲۰</div>
+</div>
+
+<div class="step-dots" id="step-dots">
+  <div class="dot active" id="dot-0"></div>
+  <div class="dot" id="dot-1"></div>
+</div>
+<div class="step-label" id="step-label">مرحلہ <span>۱</span> — ہر لفظ کا مطلب</div>
+
+<div class="card-wrap" id="card-wrap">
+  <div class="card">
+    <div class="card-top">
+      <div class="ayat-badge" id="ayat-badge">آیت ۱</div>
+      <div class="theme-tag" id="theme-tag">حروفِ مقطعات</div>
+    </div>
+    <div class="step1-body" id="step1-body">
+      <div class="tap-hint">⬇ ہر لفظ پر ٹیپ کریں — مطلب ظاہر ہوگا</div>
+      <div class="words-grid" id="words-grid"></div>
+      <button class="see-full-btn" onclick="goStep2()">مکمل ترجمہ دیکھیں ←</button>
+    </div>
+    <div class="step2-body" id="step2-body">
+      <div class="full-arabic" id="full-arabic"></div>
+      <div class="tarjuma-label">اردو ترجمہ</div>
+      <div class="full-urdu" id="full-urdu"></div>
+      <div class="mark-btns">
+        <button class="btn-no"  onclick="mark(false)">❌ یاد نہیں</button>
+        <button class="btn-yes" onclick="mark(true)">✅ یاد ہے</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prev-btn" onclick="prev()" disabled>← پچھلا</button>
+  <button class="nav-btn" id="next-btn" onclick="next()">اگلا →</button>
+</div>
+
+<div class="complete" id="complete-screen">
+  <div class="trophy">🏆</div>
+  <h2>مبارک ہو!</h2>
+  <p>آپ نے سورۃ البقرہ کی پہلی ۲۰ آیات کا<br>لفظ بہ لفظ مطلب سیکھ لیا<br>اللہ آپ کو قرآن سمجھنے کی توفیق دے۔ آمین 🤲</p>
+  <div class="final-stats">
+    <div class="fstat"><div class="fn fn-g" id="f-yes">0</div><div class="fl">یاد ہے ✅</div></div>
+    <div class="fstat"><div class="fn fn-r" id="f-no">0</div><div class="fl">یاد نہیں ❌</div></div>
+  </div>
+  <button class="btn-restart" onclick="restart()">🔄 دوبارہ شروع کریں</button>
+</div>
+
+<script>
+const ayat = [
+  { num:"آیت ۱", theme:"حروفِ مقطعات",
+    arabic:"الٓمٓ",
+    urdu:"الف۔ لام۔ میم۔ یہ حروفِ مقطعات ہیں — ان کا راز صرف اللہ جانتا ہے۔",
+    words:[{a:"الٓ",u:"الف + لام"},{a:"مٓ",u:"میم"}]
+  },
+  { num:"آیت ۲", theme:"قرآن کی عظمت",
+    arabic:"ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",
+    urdu:"یہ وہ کتاب ہے جس میں کوئی شک نہیں — پرہیزگاروں کے لیے ہدایت ہے۔",
+    words:[{a:"ذَٰلِكَ",u:"یہ / وہ"},{a:"الْكِتَابُ",u:"کتاب"},{a:"لَا رَيْبَ",u:"کوئی شک نہیں"},{a:"فِيهِ",u:"اس میں"},{a:"هُدًى",u:"ہدایت"},{a:"لِّلْمُتَّقِينَ",u:"پرہیزگاروں کے لیے"}]
+  },
+  { num:"آیت ۳", theme:"متقین کی صفات",
+    arabic:"الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ",
+    urdu:"جو غیب پر ایمان لاتے ہیں، نماز قائم کرتے ہیں اور جو ہم نے انہیں دیا ہے اس میں سے خرچ کرتے ہیں۔",
+    words:[{a:"الَّذِينَ",u:"جو لوگ"},{a:"يُؤْمِنُونَ",u:"ایمان لاتے ہیں"},{a:"بِالْغَيْبِ",u:"غیب پر"},{a:"وَيُقِيمُونَ",u:"اور قائم کرتے ہیں"},{a:"الصَّلَاةَ",u:"نماز"},{a:"وَمِمَّا رَزَقْنَاهُمْ",u:"اور جو ہم نے دیا انہیں"},{a:"يُنفِقُونَ",u:"خرچ کرتے ہیں"}]
+  },
+  { num:"آیت ۴", theme:"ایمان کی بنیادیں",
+    arabic:"وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ",
+    urdu:"اور جو اس پر ایمان لاتے ہیں جو آپ پر نازل ہوا، اور جو آپ سے پہلے نازل ہوا، اور آخرت پر یقین رکھتے ہیں۔",
+    words:[{a:"وَالَّذِينَ",u:"اور جو لوگ"},{a:"يُؤْمِنُونَ",u:"ایمان لاتے ہیں"},{a:"بِمَا أُنزِلَ إِلَيْكَ",u:"جو آپ پر نازل ہوا"},{a:"وَمَا أُنزِلَ مِن قَبْلِكَ",u:"اور جو آپ سے پہلے نازل ہوا"},{a:"وَبِالْآخِرَةِ",u:"اور آخرت پر"},{a:"هُمْ يُوقِنُونَ",u:"وہ یقین رکھتے ہیں"}]
+  },
+  { num:"آیت ۵", theme:"کامیابی کی ضمانت",
+    arabic:"أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ",
+    urdu:"یہی لوگ اپنے رب کی طرف سے ہدایت پر ہیں، اور یہی لوگ کامیاب ہیں۔",
+    words:[{a:"أُولَٰئِكَ",u:"یہی لوگ"},{a:"عَلَىٰ",u:"پر"},{a:"هُدًى",u:"ہدایت"},{a:"مِّن رَّبِّهِمْ",u:"ان کے رب کی طرف سے"},{a:"وَأُولَٰئِكَ",u:"اور یہی لوگ"},{a:"هُمُ",u:"وہی / یہی"},{a:"الْمُفْلِحُونَ",u:"کامیاب لوگ ہیں"}]
+  },
+  { num:"آیت ۶", theme:"کافروں کا حال",
+    arabic:"إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ",
+    urdu:"بیشک جنہوں نے کفر کیا، ان کے لیے برابر ہے خواہ آپ انہیں ڈرائیں یا نہ ڈرائیں — وہ ایمان نہیں لائیں گے۔",
+    words:[{a:"إِنَّ الَّذِينَ كَفَرُوا",u:"بیشک جنہوں نے کفر کیا"},{a:"سَوَاءٌ عَلَيْهِمْ",u:"ان کے لیے برابر ہے"},{a:"أَأَنذَرْتَهُمْ",u:"کیا آپ نے ڈرایا"},{a:"أَمْ لَمْ تُنذِرْهُمْ",u:"یا نہ ڈرایا"},{a:"لَا يُؤْمِنُونَ",u:"ایمان نہیں لائیں گے"}]
+  },
+  { num:"آیت ۷", theme:"دل پر مہر",
+    arabic:"خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ",
+    urdu:"اللہ نے ان کے دلوں اور کانوں پر مہر لگا دی ہے، اور ان کی آنکھوں پر پردہ ہے — ان کے لیے بڑا عذاب ہے۔",
+    words:[{a:"خَتَمَ اللَّهُ",u:"اللہ نے مہر لگا دی"},{a:"عَلَىٰ قُلُوبِهِمْ",u:"ان کے دلوں پر"},{a:"وَعَلَىٰ سَمْعِهِمْ",u:"اور ان کے کانوں پر"},{a:"وَعَلَىٰ أَبْصَارِهِمْ",u:"اور ان کی آنکھوں پر"},{a:"غِشَاوَةٌ",u:"پردہ / ڈھکن"},{a:"وَلَهُمْ عَذَابٌ عَظِيمٌ",u:"اور ان کے لیے بڑا عذاب ہے"}]
+  },
+  { num:"آیت ۸", theme:"منافقین کا تعارف",
+    arabic:"وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ وَمَا هُم بِمُؤْمِنِينَ",
+    urdu:"اور لوگوں میں سے کچھ کہتے ہیں ہم اللہ اور آخرت پر ایمان لائے، حالانکہ وہ ایمان والے نہیں ہیں۔",
+    words:[{a:"وَمِنَ النَّاسِ",u:"اور لوگوں میں سے"},{a:"مَن يَقُولُ",u:"جو کہتا ہے"},{a:"آمَنَّا بِاللَّهِ",u:"ہم اللہ پر ایمان لائے"},{a:"وَبِالْيَوْمِ الْآخِرِ",u:"اور آخرت کے دن پر"},{a:"وَمَا هُم بِمُؤْمِنِينَ",u:"حالانکہ وہ ایمان والے نہیں"}]
+  },
+  { num:"آیت ۹", theme:"خود فریبی",
+    arabic:"يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنفُسَهُمْ وَمَا يَشْعُرُونَ",
+    urdu:"وہ اللہ اور ایمان والوں کو دھوکہ دیتے ہیں، حالانکہ وہ صرف اپنے آپ کو دھوکہ دے رہے ہیں اور انہیں شعور نہیں۔",
+    words:[{a:"يُخَادِعُونَ اللَّهَ",u:"اللہ کو دھوکہ دیتے ہیں"},{a:"وَالَّذِينَ آمَنُوا",u:"اور ایمان والوں کو"},{a:"وَمَا يَخْدَعُونَ إِلَّا",u:"اور دھوکہ نہیں دیتے مگر"},{a:"أَنفُسَهُمْ",u:"اپنے آپ کو"},{a:"وَمَا يَشْعُرُونَ",u:"اور انہیں شعور نہیں"}]
+  },
+  { num:"آیت ۱۰", theme:"دل کی بیماری",
+    arabic:"فِي قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ",
+    urdu:"ان کے دلوں میں بیماری ہے تو اللہ نے ان کی بیماری اور بڑھا دی، اور ان کے لیے دردناک عذاب ہے کیونکہ وہ جھوٹ بولتے تھے۔",
+    words:[{a:"فِي قُلُوبِهِم",u:"ان کے دلوں میں"},{a:"مَّرَضٌ",u:"بیماری ہے"},{a:"فَزَادَهُمُ اللَّهُ مَرَضًا",u:"تو اللہ نے بیماری اور بڑھا دی"},{a:"وَلَهُمْ عَذَابٌ أَلِيمٌ",u:"اور ان کے لیے دردناک عذاب ہے"},{a:"بِمَا كَانُوا يَكْذِبُونَ",u:"کیونکہ وہ جھوٹ بولتے تھے"}]
+  },
+  { num:"آیت ۱۱", theme:"فساد کو اصلاح کہنا",
+    arabic:"وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ",
+    urdu:"اور جب انہیں کہا جائے کہ زمین میں فساد نہ پھیلاؤ تو کہتے ہیں ہم تو اصلاح کرنے والے ہیں۔",
+    words:[{a:"وَإِذَا قِيلَ لَهُمْ",u:"اور جب انہیں کہا جائے"},{a:"لَا تُفْسِدُوا",u:"فساد نہ پھیلاؤ"},{a:"فِي الْأَرْضِ",u:"زمین میں"},{a:"قَالُوا",u:"کہتے ہیں"},{a:"إِنَّمَا نَحْنُ",u:"ہم تو بس"},{a:"مُصْلِحُونَ",u:"اصلاح کرنے والے ہیں"}]
+  },
+  { num:"آیت ۱۲", theme:"حقیقت کا انکشاف",
+    arabic:"أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِن لَّا يَشْعُرُونَ",
+    urdu:"خبردار! یہی لوگ فسادی ہیں لیکن انہیں شعور نہیں۔",
+    words:[{a:"أَلَا",u:"خبردار! / آگاہ رہو!"},{a:"إِنَّهُمْ هُمُ",u:"بیشک یہی لوگ"},{a:"الْمُفْسِدُونَ",u:"فسادی ہیں"},{a:"وَلَٰكِن لَّا يَشْعُرُونَ",u:"لیکن انہیں شعور نہیں"}]
+  },
+  { num:"آیت ۱۳", theme:"تکبر کی مثال",
+    arabic:"وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن لَّا يَعْلَمُونَ",
+    urdu:"جب انہیں کہا جائے ایمان لاؤ جیسے لوگ ایمان لائے، کہتے ہیں کیا ہم احمقوں کی طرح ایمان لائیں؟ خبردار! یہی حقیقی احمق ہیں لیکن جانتے نہیں۔",
+    words:[{a:"وَإِذَا قِيلَ لَهُمْ",u:"اور جب انہیں کہا گیا"},{a:"آمِنُوا",u:"ایمان لاؤ"},{a:"كَمَا آمَنَ النَّاسُ",u:"جیسے لوگ ایمان لائے"},{a:"قَالُوا أَنُؤْمِنُ",u:"کہتے ہیں کیا ہم ایمان لائیں"},{a:"كَمَا آمَنَ السُّفَهَاءُ",u:"جیسے احمق ایمان لائے"},{a:"أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ",u:"خبردار! یہی حقیقی احمق ہیں"},{a:"وَلَٰكِن لَّا يَعْلَمُونَ",u:"لیکن وہ جانتے نہیں"}]
+  },
+  { num:"آیت ۱۴", theme:"دوہرا چہرہ",
+    arabic:"وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ",
+    urdu:"جب ایمان والوں سے ملتے ہیں کہتے ہیں ہم ایمان لائے، اور جب اپنے شیطانوں کے ساتھ اکیلے ہوتے ہیں تو کہتے ہیں ہم تمہارے ساتھ ہیں، ہم تو صرف مذاق کر رہے تھے۔",
+    words:[{a:"وَإِذَا لَقُوا الَّذِينَ آمَنُوا",u:"اور جب ایمان والوں سے ملتے ہیں"},{a:"قَالُوا آمَنَّا",u:"کہتے ہیں ہم ایمان لائے"},{a:"وَإِذَا خَلَوْا",u:"اور جب اکیلے ہوتے ہیں"},{a:"إِلَىٰ شَيَاطِينِهِمْ",u:"اپنے شیطانوں کے ساتھ"},{a:"قَالُوا",u:"کہتے ہیں"},{a:"إِنَّا مَعَكُمْ",u:"ہم تمہارے ساتھ ہیں"},{a:"إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ",u:"ہم تو صرف مذاق کر رہے تھے"}]
+  },
+  { num:"آیت ۱۵", theme:"اللہ کا جواب",
+    arabic:"اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ",
+    urdu:"اللہ ان سے استہزا کرتا ہے اور انہیں ان کی سرکشی میں بھٹکتا چھوڑ دیتا ہے۔",
+    words:[{a:"اللَّهُ يَسْتَهْزِئُ",u:"اللہ استہزا کرتا ہے"},{a:"بِهِمْ",u:"ان کے ساتھ"},{a:"وَيَمُدُّهُمْ",u:"اور ڈھیل دیتا ہے انہیں"},{a:"فِي طُغْيَانِهِمْ",u:"ان کی سرکشی میں"},{a:"يَعْمَهُونَ",u:"بھٹکتے پھرتے ہیں"}]
+  },
+  { num:"آیت ۱۶", theme:"خسارے کی تجارت",
+    arabic:"أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَىٰ فَمَا رَبِحَت تِّجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ",
+    urdu:"یہ وہ لوگ ہیں جنہوں نے ہدایت کے بدلے گمراہی خریدی، تو ان کی تجارت نفع بخش نہ ہوئی اور وہ ہدایت یافتہ نہ تھے۔",
+    words:[{a:"أُولَٰئِكَ الَّذِينَ",u:"یہی وہ لوگ ہیں جنہوں نے"},{a:"اشْتَرَوُا الضَّلَالَةَ",u:"گمراہی خریدی"},{a:"بِالْهُدَىٰ",u:"ہدایت کے بدلے"},{a:"فَمَا رَبِحَت تِّجَارَتُهُمْ",u:"تو ان کی تجارت نفع بخش نہ ہوئی"},{a:"وَمَا كَانُوا مُهْتَدِينَ",u:"اور وہ ہدایت یافتہ نہ تھے"}]
+  },
+  { num:"آیت ۱۷", theme:"پہلی مثال — آگ",
+    arabic:"مَثَلُهُمْ كَمَثَلِ الَّذِي اسْتَوْقَدَ نَارًا فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ ذَهَبَ اللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِي ظُلُمَاتٍ لَّا يُبْصِرُونَ",
+    urdu:"ان کی مثال اس شخص جیسی ہے جس نے آگ جلائی، جب اس نے آس پاس روشن کر دیا تو اللہ نے ان کی روشنی لے لی اور انہیں اندھیروں میں چھوڑ دیا جہاں وہ کچھ نہیں دیکھتے۔",
+    words:[{a:"مَثَلُهُمْ كَمَثَلِ",u:"ان کی مثال جیسی ہے"},{a:"الَّذِي اسْتَوْقَدَ نَارًا",u:"اس شخص کی جس نے آگ جلائی"},{a:"فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ",u:"جب اس نے آس پاس روشن کر دیا"},{a:"ذَهَبَ اللَّهُ بِنُورِهِمْ",u:"اللہ نے ان کی روشنی لے لی"},{a:"وَتَرَكَهُمْ فِي ظُلُمَاتٍ",u:"اور انہیں اندھیروں میں چھوڑ دیا"},{a:"لَّا يُبْصِرُونَ",u:"وہ کچھ نہیں دیکھتے"}]
+  },
+  { num:"آیت ۱۸", theme:"حواس کا بند ہونا",
+    arabic:"صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ",
+    urdu:"بہرے، گونگے، اندھے ہیں — پس وہ نہیں لوٹیں گے۔",
+    words:[{a:"صُمٌّ",u:"بہرے"},{a:"بُكْمٌ",u:"گونگے"},{a:"عُمْيٌ",u:"اندھے"},{a:"فَهُمْ لَا يَرْجِعُونَ",u:"پس وہ نہیں لوٹیں گے"}]
+  },
+  { num:"آیت ۱۹", theme:"دوسری مثال — طوفان",
+    arabic:"أَوْ كَصَيِّبٍ مِّنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ ۚ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ",
+    urdu:"یا جیسے آسمان سے موسلادھار بارش جس میں اندھیریاں، گرج اور چمک ہو — وہ کڑک کے ڈر سے موت کے خوف سے اپنی انگلیاں کانوں میں ٹھونسیں — اور اللہ کافروں کو گھیرے ہوئے ہے۔",
+    words:[{a:"أَوْ كَصَيِّبٍ مِّنَ السَّمَاءِ",u:"یا جیسے آسمان سے موسلادھار بارش"},{a:"فِيهِ ظُلُمَاتٌ",u:"جس میں اندھیریاں ہوں"},{a:"وَرَعْدٌ وَبَرْقٌ",u:"اور گرج اور چمک"},{a:"يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم",u:"وہ انگلیاں کانوں میں ٹھونستے ہیں"},{a:"مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ",u:"کڑک سے موت کے ڈر سے"},{a:"وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ",u:"اور اللہ کافروں کو گھیرے ہوئے ہے"}]
+  },
+  { num:"آیت ۲۰", theme:"منافق کی کیفیت",
+    arabic:"يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ ۖ كُلَّمَا أَضَاءَ لَهُم مَّشَوْا فِيهِ وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا ۚ وَلَوْ شَاءَ اللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+    urdu:"بجلی قریب ہے کہ ان کی آنکھیں چھین لے — جب چمکتی ہے تو چلنے لگتے ہیں اور جب اندھیرا ہوتا ہے تو رک جاتے ہیں — اور اگر اللہ چاہتا تو ان کی سماعت اور بصارت بھی لے لیتا — بیشک اللہ ہر چیز پر قادر ہے۔",
+    words:[{a:"يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ",u:"بجلی قریب ہے کہ ان کی آنکھیں چھین لے"},{a:"كُلَّمَا أَضَاءَ لَهُم مَّشَوْا فِيهِ",u:"جب بھی چمکتی ہے چلنے لگتے ہیں"},{a:"وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا",u:"اور جب اندھیرا ہوتا ہے رک جاتے ہیں"},{a:"وَلَوْ شَاءَ اللَّهُ",u:"اور اگر اللہ چاہتا"},{a:"لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ",u:"تو ان کی سماعت اور بصارت لے لیتا"},{a:"إِنَّ اللَّهَ",u:"بیشک اللہ"},{a:"عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",u:"ہر چیز پر قادر ہے"}]
+  }
+];
+
+let cur=0,step=1,yesC=0,noC=0;
+let answered=new Array(ayat.length).fill(null);
+
+function urduNum(n){return String(n).split('').map(c=>'۰۱۲۳۴۵۶۷۸۹'[+c]??c).join('');}
+
+function render(){
+  const a=ayat[cur]; step=1;
+  document.getElementById('ayat-badge').textContent=a.num;
+  document.getElementById('theme-tag').textContent=a.theme;
+  setStep(1);
+  const grid=document.getElementById('words-grid');
+  grid.innerHTML='';
+  a.words.forEach(w=>{
+    const chip=document.createElement('div');
+    chip.className='word-chip';
+    chip.innerHTML=`<span class="word-arabic">${w.a}</span><span class="word-urdu">${w.u}</span>`;
+    chip.onclick=()=>chip.classList.toggle('revealed');
+    grid.appendChild(chip);
+  });
+  document.getElementById('full-arabic').textContent=a.arabic;
+  document.getElementById('full-urdu').textContent=a.urdu;
+  document.getElementById('step1-body').style.display='block';
+  document.getElementById('step2-body').style.display='none';
+  const done=answered.filter(x=>x!==null).length;
+  document.getElementById('prog-fill').style.width=(done/ayat.length*100)+'%';
+  document.getElementById('prog-text').textContent=urduNum(cur+1)+' / '+urduNum(ayat.length);
+  document.getElementById('prev-btn').disabled=cur===0;
+  document.getElementById('next-btn').disabled=cur===ayat.length-1;
+  document.getElementById('yes-count').textContent=yesC;
+  document.getElementById('no-count').textContent=noC;
+}
+
+function setStep(s){
+  document.getElementById('dot-0').className=s===1?'dot active':'dot done';
+  document.getElementById('dot-1').className=s===2?'dot active':'dot';
+  document.getElementById('step-label').innerHTML=s===1?'مرحلہ <span>۱</span> — ہر لفظ کا مطلب':'مرحلہ <span>۲</span> — مکمل آیت کا ترجمہ';
+}
+
+function goStep2(){step=2;setStep(2);document.getElementById('step1-body').style.display='none';document.getElementById('step2-body').style.display='block';}
+
+function mark(yes){
+  answered[cur]=yes;
+  if(yes)yesC++;else noC++;
+  document.getElementById('yes-count').textContent=yesC;
+  document.getElementById('no-count').textContent=noC;
+  const done=answered.filter(x=>x!==null).length;
+  document.getElementById('prog-fill').style.width=(done/ayat.length*100)+'%';
+  if(cur<ayat.length-1){cur++;render();}else showComplete();
+}
+
+function prev(){if(cur>0){cur--;render();}}
+function next(){if(cur<ayat.length-1){cur++;render();}}
+
+function showComplete(){
+  document.getElementById('card-wrap').style.display='none';
+  document.getElementById('step-dots').style.display='none';
+  document.getElementById('step-label').style.display='none';
+  document.querySelector('.nav-row').style.display='none';
+  document.getElementById('f-yes').textContent=yesC;
+  document.getElementById('f-no').textContent=noC;
+  document.getElementById('complete-screen').classList.add('show');
+}
+
+function restart(){
+  cur=0;yesC=0;noC=0;
+  answered=new Array(ayat.length).fill(null);
+  document.getElementById('complete-screen').classList.remove('show');
+  document.getElementById('card-wrap').style.display='block';
+  document.getElementById('step-dots').style.display='flex';
+  document.getElementById('step-label').style.display='block';
+  document.querySelector('.nav-row').style.display='flex';
+  document.getElementById('prog-fill').style.width='0%';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
